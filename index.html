@@ -18,11 +18,11 @@
 <meta property="og:url" content="https://engel6365-dotcom.github.io/">
 <meta property="og:title" content="시연갤러리 | 부산 기장 정관 시연갤러리카페 · 사진작가 송숙경">
 <meta property="og:description" content="빛과 그림자 사이에서 삶의 시간을 담습니다. 부산 기장군 정관읍의 사진 전시, 커피, 목요음악회, 사진 강좌 공간.">
-<meta property="og:image" content="https://engel6365-dotcom.github.io/img/hero_dawn.jpg">
+<meta property="og:image" content="https://engel6365-dotcom.github.io/img/hero_cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="시연갤러리 | 부산 기장 정관 시연갤러리카페">
 <meta name="twitter:description" content="사진작가 송숙경(시연쌤)의 전시와 커피, 음악, 사진 강좌가 머무는 공간.">
-<meta name="twitter:image" content="https://engel6365-dotcom.github.io/img/hero_dawn.jpg">
+<meta name="twitter:image" content="https://engel6365-dotcom.github.io/img/hero_cover.jpg">
 
 <!-- Structured Data for Naver & Google local search -->
 <script type="application/ld+json">
@@ -33,7 +33,7 @@
   "alternateName": ["시연갤러리카페", "시연갤러리 카페"],
   "description": "부산광역시 기장군 정관읍에 위치한 사진갤러리카페. 사진작가 송숙경(시연쌤)의 작품 전시, 스마트폰·DSLR 사진 강좌, 목요음악회, 사진집 출간 소식을 전합니다.",
   "url": "https://engel6365-dotcom.github.io/",
-  "image": "https://engel6365-dotcom.github.io/img/hero_dawn.jpg",
+  "image": "https://engel6365-dotcom.github.io/img/hero_cover.jpg",
   "telephone": "+82-51-728-2425",
   "email": "engel6365@hanmail.net",
   "address": {
@@ -118,26 +118,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Hero */
 .hero {
   position: relative;
-  min-height: 74svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
   overflow: hidden;
-  background: #0D0B09;
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 52%;
-  filter: brightness(0.76) saturate(1.06);
-}
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(18, 16, 14, 0.42) 0%, rgba(18, 16, 14, 0.14) 38%, rgba(18, 16, 14, 0.74) 78%, #12100E 100%);
+  background: linear-gradient(180deg, #162938 0%, #14222F 56%, #12100E 100%);
+  padding: calc(36px + env(safe-area-inset-top)) 20px 44px;
 }
 .hero-inner {
   position: relative;
@@ -145,8 +128,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 104px 22px 48px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
 }
+.hero-copy { order: 2; text-align: center; }
+.hero-frame {
+  order: 1;
+  width: min(76vw, 310px);
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 180, 124, 0.34);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  background: #162938;
+}
+.hero-frame img { width: 100%; height: auto; display: block; }
 .hero-place {
   font-size: 14px;
   letter-spacing: 0.04em;
@@ -156,21 +154,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(40px, 9.5vw, 72px);
+  font-size: clamp(38px, 9vw, 68px);
   line-height: 1.12;
   letter-spacing: -0.02em;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: #FFF9F0;
 }
 .hero-sub {
   font-family: var(--font-serif);
-  font-size: clamp(16px, 3.8vw, 21px);
+  font-size: clamp(16px, 3.8vw, 20px);
   line-height: 1.6;
   color: #EFE4D4;
-  max-width: 600px;
-  margin: 0 0 28px;
+  max-width: 540px;
+  margin: 0 auto 26px;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 .btn {
   display: inline-flex;
@@ -510,6 +508,12 @@ footer {
 .lb-nav { display: flex; justify-content: center; gap: 12px; }
 
 @media (min-width: 760px) {
+  .hero { padding: 64px 24px 60px; }
+  .hero-inner { grid-template-columns: 1.15fr 0.85fr; gap: 44px; }
+  .hero-copy { order: 1; text-align: left; }
+  .hero-frame { order: 2; width: min(100%, 360px); }
+  .hero-sub { margin: 0 0 28px; }
+  .hero-actions { justify-content: flex-start; }
   .about-grid { grid-template-columns: 1.35fr 1fr; align-items: stretch; }
   .pillars { grid-template-columns: 1fr; }
   .pillar { text-align: left; padding: 20px 22px; }
@@ -530,16 +534,19 @@ footer {
 <body>
 
 <header class="hero">
-  <img class="hero-bg" src="img/hero_dawn.jpg" alt="부산 기장 새벽 바다와 낚시꾼 실루엣 — 사진작가 송숙경">
-  <div class="hero-scrim"></div>
   <div class="hero-inner">
-    <p class="hero-place">부산 기장군 정관읍 구연방곡로 91 · 사진갤러리 카페</p>
-    <h1 class="hero-title">시연갤러리</h1>
-    <p class="hero-sub">빛과 그림자 사이에서 삶의 시간을 담습니다.<br>사진작가 송숙경(시연쌤)의 전시와 커피, 음악, 사진 강좌가 머무는 공간.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="tel:051-728-2425">전화 문의 051-728-2425</a>
-      <a class="btn btn-outline" href="#visit">오시는 길</a>
+    <div class="hero-copy">
+      <p class="hero-place">부산 기장군 정관읍 구연방곡로 91 · 사진갤러리 카페</p>
+      <h1 class="hero-title">시연갤러리</h1>
+      <p class="hero-sub">빛과 그림자 사이에서 삶의 시간을 담습니다.<br>사진작가 송숙경(시연쌤)의 전시와 커피, 음악, 사진 강좌가 머무는 공간.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:051-728-2425">전화 문의 051-728-2425</a>
+        <a class="btn btn-outline" href="#visit">오시는 길</a>
+      </div>
     </div>
+    <figure class="hero-frame" style="margin:0 auto">
+      <img src="img/hero_cover.jpg" alt="바다가 삶이 되는 곳 — 기장 어항 사람들의 시간 · 사진작가 송숙경">
+    </figure>
   </div>
 </header>
 
