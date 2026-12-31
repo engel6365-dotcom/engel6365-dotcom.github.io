@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engel6365-dotcom.github.io/sitemap.xml
